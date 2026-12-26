@@ -60,6 +60,7 @@ lint.ignore = [
   "A001",  # Variable is shadowing a Python builtin
   "A002",  # Function argument is shadowing a Python builtin
   "ANN401",  # Dynamically typed expressions (typing.Any) are disallowed
+  "CPY001",  # Missing copyright notice at top of file
   "COM812",  # Missing trailing comma
   "FIX002",  # Line contains TODO, consider resolving the issue
   "N802",  # Function name should be lowercase
