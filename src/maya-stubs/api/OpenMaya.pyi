@@ -3305,13 +3305,13 @@ class MFnDagNode(MFnDependencyNode):
     ) -> Self: ...
     def child(self, index: int, /) -> MObject: ...
     def childCount(self) -> int: ...
-    def create(  # pyright: ignore[reportIncompatibleMethodOverride]
+    def create(  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[lost-keyword-for-regular-parameter]
         self,
         type: str | MTypeId,
         /,
         name: str | None = None,
         parent: MObject = MObject.kNullObj,
-    ) -> MObject: ...  # ty:ignore[invalid-method-override]
+    ) -> MObject: ...
     def dagPath(self) -> MDagPath: ...
     def dagRoot(self) -> MObject: ...
     def duplicate(
@@ -4437,7 +4437,7 @@ class MFnNumericAttribute(MFnAttribute):
     def default(self, value: float | tuple[float, ...]) -> None: ...
 
 class MFnNumericData(MFnData):
-    Type: TypeAlias = Literal[  # pyright: ignore[reportAssignmentType]
+    Type: TypeAlias = Literal[  # pyright: ignore[reportAssignmentType]  # ty: ignore[incompatible-attribute-override]
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
     ]
     kInvalid: Literal[0]
@@ -4462,7 +4462,7 @@ class MFnNumericData(MFnData):
     k3Double: Literal[16]
     k4Double: Literal[17]
     kAddr: Literal[18]
-    kLast: Literal[19]  # type: ignore[assignment] # pyright: ignore[reportIncompatibleVariableOverride]
+    kLast: Literal[19]  # type: ignore[assignment]  # ty: ignore[incompatible-attribute-override] # pyright: ignore[reportIncompatibleVariableOverride]
     @overload
     def __init__(self) -> None: ...
     @overload
