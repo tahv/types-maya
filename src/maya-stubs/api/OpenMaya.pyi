@@ -10,6 +10,11 @@ from typing import (
 )
 
 from _typeshed import Incomplete
+from maya.api.OpenMayaUI import (
+    MPxDragAndDropBehavior,
+    MPxSurfaceShapeUI,
+    MPxToolCommand,
+)
 from typing_extensions import Annotated, Self, TypeAlias, overload
 
 _T = TypeVar("_T")
@@ -205,7 +210,6 @@ MFnNurbsCurve: Incomplete
 MFnNurbsCurveData: Incomplete
 MFnNurbsSurface: Incomplete
 MFnNurbsSurfaceData: Incomplete
-MFnPlugin: Incomplete
 MFnPluginData: Incomplete
 MFnPointArrayData: Incomplete
 MFnReference: Incomplete
@@ -4450,6 +4454,101 @@ class MFnNumericData(MFnData):
     def getData(self) -> list[float]: ...
     def numericType(self) -> int: ...
     def setData(self, seq: list[float], /) -> Self: ...
+
+class MFnPlugin(MFnBase):
+    @overload
+    def __init__(self) -> None: ...
+    @overload
+    def __init__(
+        self,
+        object: MObject,
+        vendor: str = "Unknown",
+        version: str = "Unknown",
+        requiredApiVersion: str = "Any",
+        /,
+    ) -> None: ...
+    def apiVersion(self) -> str: ...
+    # TODO(tga): deregister* returns rederence to Self ?
+    def deregisterAttributePatternFactory(self, patternFactoryName: str, /) -> None: ...
+    def deregisterCommand(self, commandName: str, /) -> None: ...
+    def deregisterContextCommand(self, commandName: str, /) -> None: ...
+    def deregisterData(self, typeId: MTypeId, /) -> None: ...
+    def deregisterDragAndDropBehavior(self, behaviorName: str, /) -> None: ...
+    def deregisterNode(self, typeId: MTypeId, /) -> None: ...
+    def registerAttributePatternFactory(
+        self,
+        patternFactoryName: str,
+        creatorFunction: Callable[[], MPxAttributePatternFactory],
+        /,
+    ) -> None: ...
+    def registerCommand(
+        self,
+        commandName: str,
+        creatorFunction: Callable[[], MPxCommand],
+        createSyntaxFunction: Callable[[], MSyntax] | None = None,
+        /,
+    ) -> None: ...
+    def registerContextCommand(
+        self,
+        commandName: str,
+        creatorFunction: Callable[[], MPxToolCommand],
+        /,
+    ) -> None: ...
+    def registerData(
+        self,
+        typeName: str,
+        typeId: MTypeId,
+        creatorFunction: Callable[[], MPxData],
+        type: MPxData.Type = MPxData.kData,
+        /,
+    ) -> None: ...
+    def registerDragAndDropBehavior(
+        self,
+        behaviorName: str,
+        creatorFunction: Callable[[], MPxDragAndDropBehavior],
+        /,
+    ) -> None: ...
+    def registerNode(
+        self,
+        typeName: str,
+        typeId: MTypeId,
+        creatorFunction: Callable[[], MPxNode],
+        initFunction: Callable[[], None],
+        type: MPxNode.Type = MPxNode.kDependNode,
+        classification: str | None = None,
+        /,
+    ) -> None: ...
+    @overload
+    def registerShape(
+        self,
+        typeName: str,
+        typeId: MTypeId,
+        creatorFunction: Callable[[], MPxSurfaceShape],
+        initFunction: Callable[[], None],
+        uiCreatorFunction: Callable[[], MPxSurfaceShapeUI],
+        classification: str | None = None,
+        /,
+    ) -> None: ...
+    @overload
+    def registerShape(
+        self,
+        typeName: str,
+        typeId: MTypeId,
+        creatorFunction: Callable[[], MPxSurfaceShape],
+        initFunction: Callable[[], None],
+        classification: str | None = None,
+        /,
+    ) -> None: ...
+    @staticmethod
+    def findPlugin(pluginName: str, /) -> MObject: ...
+    def loadPath(self) -> str: ...
+    def name(self) -> str: ...
+    def setName(self, name: str, makeUnique: bool = True, /) -> Self: ...
+    def vendor(self) -> str: ...
+    @property
+    def version(self) -> str: ...
+    @version.setter
+    def version(self, value: str) -> None: ...
 
 class MFnTypedAttribute(MFnAttribute):
     @overload
