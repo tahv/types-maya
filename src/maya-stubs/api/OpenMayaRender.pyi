@@ -1,23 +1,25 @@
 # ruff: noqa: PYI054
-from typing import Annotated, Literal, Sequence
+from typing import Annotated
+from typing import Literal
+from typing import Sequence
 
 from _typeshed import Incomplete
-from maya.api.OpenMaya import (
-    MColor,
-    MColorArray,
-    MDagPath,
-    MDoubleArray,
-    MFloatPoint,
-    MMatrix,
-    MObject,
-    MPoint,
-    MPointArray,
-    MSelectionList,
-    MUintArray,
-    MVector,
-    MVectorArray,
-)
-from typing_extensions import Self, TypeAlias, overload
+from maya.api.OpenMaya import MColor
+from maya.api.OpenMaya import MColorArray
+from maya.api.OpenMaya import MDagPath
+from maya.api.OpenMaya import MDoubleArray
+from maya.api.OpenMaya import MFloatPoint
+from maya.api.OpenMaya import MMatrix
+from maya.api.OpenMaya import MObject
+from maya.api.OpenMaya import MPoint
+from maya.api.OpenMaya import MPointArray
+from maya.api.OpenMaya import MSelectionList
+from maya.api.OpenMaya import MUintArray
+from maya.api.OpenMaya import MVector
+from maya.api.OpenMaya import MVectorArray
+from typing_extensions import Self
+from typing_extensions import TypeAlias
+from typing_extensions import overload
 
 __all__ = [
     "MAttributeParameterMapping",

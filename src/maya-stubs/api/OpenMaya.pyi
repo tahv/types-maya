@@ -1,21 +1,20 @@
-from typing import (
-    Any,
-    Callable,
-    ClassVar,
-    Iterable,
-    Literal,
-    Sequence,
-    SupportsIndex,
-    TypeVar,
-)
+from typing import Any
+from typing import Callable
+from typing import ClassVar
+from typing import Iterable
+from typing import Literal
+from typing import Sequence
+from typing import SupportsIndex
+from typing import TypeVar
 
 from _typeshed import Incomplete
-from maya.api.OpenMayaUI import (
-    MPxDragAndDropBehavior,
-    MPxSurfaceShapeUI,
-    MPxToolCommand,
-)
-from typing_extensions import Annotated, Self, TypeAlias, overload
+from maya.api.OpenMayaUI import MPxDragAndDropBehavior
+from maya.api.OpenMayaUI import MPxSurfaceShapeUI
+from maya.api.OpenMayaUI import MPxToolCommand
+from typing_extensions import Annotated
+from typing_extensions import Self
+from typing_extensions import TypeAlias
+from typing_extensions import overload
 
 _T = TypeVar("_T")
 

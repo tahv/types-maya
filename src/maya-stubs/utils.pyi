@@ -1,6 +1,9 @@
-from typing import Any, Callable, TypeVar
+from typing import Any
+from typing import Callable
+from typing import TypeVar
 
-from typing_extensions import ParamSpec, overload
+from typing_extensions import ParamSpec
+from typing_extensions import overload
 
 _P = ParamSpec("_P")
 _R = TypeVar("_R")

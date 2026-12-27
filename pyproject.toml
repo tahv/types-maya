@@ -55,6 +55,8 @@ include = ["src/**/*.pyi", "**/pyproject.toml"]
 lint.select = ["ALL"]
 lint.flake8-tidy-imports.ban-relative-imports = "all"
 lint.pydocstyle.convention = "google"
+lint.isort.force-single-line = true
+lint.isort.no-sections = false
 lint.isort.required-imports = ["from __future__ import annotations"]
 lint.ignore = [
   "A001",  # Variable is shadowing a Python builtin
