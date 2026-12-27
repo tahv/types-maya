@@ -5,6 +5,7 @@ and the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.
 
 ## Unreleased
 
+- **feat(om2):** add `maya.api.OpenMaya.MItDependencyNodes`
 - **feat(om2):** add `maya.api.OpenMaya.MPoint`
 - **feat(om2):** add `maya.api.OpenMaya.MEulerRotation`
 - **feat(om2):** add `maya.api.OpenMaya.MFnMatrixData`
