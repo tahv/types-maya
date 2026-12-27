@@ -24,9 +24,10 @@ Source = "https://gitlab.com/tahv/types-maya"
 [dependency-groups]
 dev = [
   "mypy>=1.4.1",
-  "pyright>=1.1.393",
+  "pyright[nodejs]>=1.1.393",
 ]
 
+# TODO(tga): uv-dynamic-versioning
 [build-system]
 requires = ["setuptools>=64", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
@@ -91,5 +92,10 @@ lod = "lod"
 LOD = "LOD"
 
 [tool.uv]
+exclude-newer = "3d"
 required-version = ">=0.5.8"
 default-groups = ["dev"]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { git = { commit = true, tags = true } },
+]
