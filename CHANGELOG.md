@@ -14,6 +14,7 @@ and the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.
 - **feat(om2):** add `maya.api.OpenMaya.MFnPlugin`
 - **fix(om2):** `maya.api.OpenMaya.MArgList.asStringArray` returns a `list[str]`
 - **fix(om2):** `maya.api.OpenMaya.MBoundingBox.intersects` have a default `tolerance`
+- **fix(om2):** add missing `MPoint` overload to `maya.api.OpenMaya.MBoundingBox.expand`
 
 ## [0.6.1](https://gitlab.com/tahv/types-maya/-/releases/0.6.1) - 2026-06-01
 
