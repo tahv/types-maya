@@ -48,7 +48,7 @@ pip install types-maya
 
 | Import name               | Status               |
 |---------------------------|----------------------|
-| `maya.api.OpenMaya`       | 🟠 Incomplete (~45%) |
+| `maya.api.OpenMaya`       | 🟠 Incomplete (~50%) |
 | `maya.api.OpenMayaAnim`   | 🟠 Unannotated       |
 | `maya.api.OpenMayaRender` | 🟠 Incomplete (~12%) |
 | `maya.api.OpenMayaUI`     | 🟠 Unannotated       |
